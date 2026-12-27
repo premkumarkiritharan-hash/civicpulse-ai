@@ -198,3 +198,33 @@ Actual drainage assets and conditions must be supported by authorised records or
 - [ ] Record final dataset selection for the MVP.
 
 **Next step:** Verify the official GN boundary data and investigate municipal drainage records.
+## GN Boundary Service Access Test — 27 December 2026
+
+### Result
+
+The NSDI ArcGIS Web Adaptor returned:
+
+"Could not access any server machines.
+Please contact your system administrator."
+
+The error occurred when attempting to access the GN boundary
+service through the published ArcGIS Web Adaptor endpoint.
+
+### Interpretation
+
+- The official GN boundary service and its layer metadata
+  have been identified.
+- Direct access to the service could not be completed.
+- Negombo GN boundary features have not been retrieved.
+- The error appears to be associated with server-side
+  availability or Web Adaptor connectivity.
+- The availability of the underlying dataset remains unverified.
+
+### Decision
+
+Do not treat this dataset as an available MVP dependency.
+
+Use OpenStreetMap provisionally and pursue official GN
+boundary data through alternative access channels.
+
+Revisit the NSDI service when access becomes available.
