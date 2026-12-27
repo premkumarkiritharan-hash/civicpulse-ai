@@ -1,8 +1,8 @@
-# Official Geospatial Data Access Assessment — Negombo
+﻿# Official Geospatial Data Access Assessment â€” Negombo
 
-**Project:** CivicPulse AI  
-**Study area:** Negombo, Sri Lanka  
-**Phase:** 01 — Research & Product Discovery  
+**Project:** CivicPulse AI
+**Study area:** Negombo, Sri Lanka
+**Phase:** 01 â€” Research & Product Discovery
 **Status:** Initial source discovery
 
 ## 1. Objective
@@ -18,7 +18,7 @@ The focus is on:
 
 ## 2. Official data sources
 
-### 2.1 National Spatial Data Infrastructure — GN boundaries
+### 2.1 National Spatial Data Infrastructure â€” GN boundaries
 
 **Source:** https://www.gisapps.nsdi.gov.lk/server/rest/services/SLNSDI/Survey_10k/MapServer/2
 
@@ -46,7 +46,7 @@ Documented properties:
 
 The service was discovered through its published metadata, but successful data retrieval has not yet been verified.
 
-### 2.2 Survey Department — National topographic data
+### 2.2 Survey Department â€” National topographic data
 
 **Source:** https://survey.gov.lk/
 
@@ -76,7 +76,7 @@ The department also describes the availability of LiDAR data and aerial photogra
 4. What are the prices and licence conditions?
 5. What are the survey dates, scales and positional accuracies?
 
-### 2.3 Negombo Municipal Council — Engineering Department
+### 2.3 Negombo Municipal Council â€” Engineering Department
 
 **Source:** https://www.negombo.mc.gov.lk/?lang=en&page_id=1802
 
@@ -104,11 +104,11 @@ Investigate whether the Council maintains:
 
 A suitable next step is to contact the Council through its official channels and ask which officer or department handles access to relevant engineering and GIS records.
 
-### 2.4 Urban Development Authority — Negombo Development Plan
+### 2.4 Urban Development Authority â€” Negombo Development Plan
 
 **Source:** https://www.uda.gov.lk/attachments/dev-plans-2021-2030/Negombo%20Developmnet%20Plan%20-%20English.pdf
 
-The Negombo Development Plan 2021–2030 includes planning maps and information about:
+The Negombo Development Plan 2021â€“2030 includes planning maps and information about:
 - Negombo Lagoon.
 - Hamilton Canal.
 - Water bodies and wetlands.
@@ -178,12 +178,12 @@ Actual drainage assets and conditions must be supported by authorised records or
 
 ## 7. References
 
-1. NSDI — GN Division 10K Feature Layer: https://www.gisapps.nsdi.gov.lk/server/rest/services/SLNSDI/Survey_10k/MapServer/2
-2. Survey Department — Official website: https://survey.gov.lk/
-3. Survey Department — Revised Action Plan 2025: https://survey.gov.lk/sdweb/pdf/documents/Revised_Action_Plan_2025.pdf
-4. Negombo Municipal Council — Engineering Department: https://www.negombo.mc.gov.lk/?lang=en&page_id=1802
-5. Negombo Municipal Council — Contact information: https://www.negombo.mc.gov.lk/?lang=en&page_id=1643
-6. UDA — Negombo Development Plan 2021–2030: https://www.uda.gov.lk/attachments/dev-plans-2021-2030/Negombo%20Developmnet%20Plan%20-%20English.pdf
+1. NSDI â€” GN Division 10K Feature Layer: https://www.gisapps.nsdi.gov.lk/server/rest/services/SLNSDI/Survey_10k/MapServer/2
+2. Survey Department â€” Official website: https://survey.gov.lk/
+3. Survey Department â€” Revised Action Plan 2025: https://survey.gov.lk/sdweb/pdf/documents/Revised_Action_Plan_2025.pdf
+4. Negombo Municipal Council â€” Engineering Department: https://www.negombo.mc.gov.lk/?lang=en&page_id=1802
+5. Negombo Municipal Council â€” Contact information: https://www.negombo.mc.gov.lk/?lang=en&page_id=1643
+6. UDA â€” Negombo Development Plan 2021â€“2030: https://www.uda.gov.lk/attachments/dev-plans-2021-2030/Negombo%20Developmnet%20Plan%20-%20English.pdf
 
 ## 8. Research checklist
 
@@ -198,7 +198,7 @@ Actual drainage assets and conditions must be supported by authorised records or
 - [ ] Record final dataset selection for the MVP.
 
 **Next step:** Verify the official GN boundary data and investigate municipal drainage records.
-## 9. GN Boundary Service Access Tests — 27 December 2026
+## 9. GN Boundary Service Access Tests â€” 27 December 2026
 
 ### 9.1 Initial NSDI Survey 10K endpoint
 
