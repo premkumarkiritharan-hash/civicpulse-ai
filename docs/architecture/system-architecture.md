@@ -404,7 +404,26 @@ PostGIS will support geographic storage, spatial queries and geographic relation
 
 - inspected_at
 
+**ReportModerationEvent**
 
+- id
+- report_id
+- moderator_id
+- previous_status
+- new_status
+- reason
+- occurred_at
+
+**ProblemSpotStatusEvent**
+
+- id
+- problem_spot_id
+- actor_id
+- previous_status
+- new_status
+- reason
+- evidence_reference (optional)
+- occurred_at
 
 **AuditLog**
 
@@ -420,7 +439,7 @@ PostGIS will support geographic storage, spatial queries and geographic relation
 
 - timestamp
 
-
+- metadata
 
 ### 6.3 Important relationships
 
@@ -438,7 +457,12 @@ PostGIS will support geographic storage, spatial queries and geographic relation
 
 - Important administrative operations can generate audit records.
 
-
+- One Report can have multiple ReportModerationEvents.
+- One ProblemSpot can have multiple ProblemSpotStatusEvents.
+- Each ReportModerationEvent references the administrator
+  responsible for the moderation decision.
+- Each ProblemSpotStatusEvent references the actor responsible
+  for the status transition.
 
 ### 6.4 Geographic representation
 
@@ -484,6 +508,7 @@ ownership or physical condition of a specific drainage asset.
 
 The original report records must remain independently preserved
 even when associated with a shared ProblemSpot.
+
 ### 6.6 Independent status lifecycles
 
 CivicPulse must maintain separate status lifecycles for Reports, ProblemSpots and Inspections.
@@ -525,6 +550,55 @@ Inspection findings, evidence and corrective actions must be stored separately f
 - ProblemSpot resolution requires appropriate supporting evidence.
 - Reopening a ProblemSpot must preserve its previous history.
 - Important status transitions must be authorised and recorded in the audit history.
+
+### 6.7 Lifecycle history and audit logging
+
+CivicPulse must preserve the history of important report moderation
+and ProblemSpot status transitions.
+
+**ReportModerationEvent**
+
+- Records each moderation decision or review-status transition.
+- References the affected Report and the administrator responsible.
+- Stores the previous and new review statuses.
+- Records the reason for the decision where applicable.
+- Preserves the time at which the decision occurred.
+- Supports a chronological moderation history for each report.
+
+**ProblemSpotStatusEvent**
+
+- Records each authorised ProblemSpot status transition.
+- References the affected ProblemSpot and the responsible actor.
+- Stores the previous and new statuses.
+- Records the reason for the transition.
+- May reference supporting evidence where relevant.
+- Preserves the time at which the transition occurred.
+
+**AuditLog**
+
+- Records important administrative and security-related operations.
+- Identifies the actor, action, affected target and timestamp.
+- Supports additional structured metadata where necessary.
+- Must not store passwords, authentication tokens or unnecessary
+  personal information.
+
+**Consistency and integrity requirements**
+
+- Lifecycle history records must not be silently overwritten during
+  ordinary application operations.
+- Report moderation history and ProblemSpot status history must remain
+  independent.
+- AuditLog provides a cross-system accountability record and does not
+  replace the detailed lifecycle event records.
+- A lifecycle transition and its corresponding audit entry must be
+  committed atomically within the same database transaction.
+- Historical records must be protected against unauthorised modification
+  or deletion.
+- Access to historical records must follow role-based permissions.
+- Historical information must be retained according to an established
+  data-retention policy.
+
+
 ## 7. Authentication and authorisation
 
 
