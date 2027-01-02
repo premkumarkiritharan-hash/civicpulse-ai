@@ -2,11 +2,17 @@
 
 
 
-\*\*Project:\*\* CivicPulse AI  
+\*\*Project:\*\* CivicPulse AI
 
-\*\*Product:\*\* CivicPulse — Drain Watch for Negombo  
 
-\*\*Phase:\*\* 01 — Research \& Product Discovery  
+
+\*\*Product:\*\* CivicPulse — Drain Watch for Negombo
+
+
+
+\*\*Phase:\*\* 01 — Research \& Product Discovery
+
+
 
 \*\*Document status:\*\* Initial requirements proposal  
 
