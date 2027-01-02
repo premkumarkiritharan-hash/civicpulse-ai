@@ -565,7 +565,41 @@ Unauthenticated visitors may access approved public map information and public-s
 
 They must not access private resident information, unreviewed submissions or administrative functionality.
 
+### 7.4 Role-based access control
 
+CivicPulse will initially implement two authenticated roles: `resident` and `administrator`.
+
+**Resident permissions**
+
+- Submit new reports.
+- View their own submitted reports and review statuses.
+- Provide additional information when requested by a moderator.
+- Access public-safe ProblemSpot information.
+- Residents must not access another resident's private information or perform administrative operations.
+
+**Administrator permissions**
+
+- Review, approve or reject submitted reports.
+- Request additional information from residents.
+- Associate reports with existing ProblemSpots or create new ProblemSpots when appropriate.
+- Manage authorised ProblemSpot status transitions.
+- Create, update and manage inspection records.
+- Perform authorised administrative operations.
+
+Administrative access must be provisioned through an authorised process. Public registration must never grant administrator privileges.
+
+**Authorisation principles**
+
+- Apply deny-by-default access control.
+- Enforce permissions on the backend for every protected API operation.
+- Apply object-level ownership checks to resident resources.
+- Do not rely on frontend visibility or client-side validation as security controls.
+- Apply the principle of least privilege to administrative access.
+- Restrict access to personal information to legitimate operational requirements.
+- Record important administrative actions in the audit history.
+- Public API responses must exclude private resident information and unreviewed submissions.
+
+The initial two-role model may be extended with more granular administrative permissions if future operational requirements justify the additional complexity.
 
 ## 8. Report lifecycle and moderation
 
