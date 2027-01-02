@@ -228,6 +228,45 @@ Security-sensitive validation and permission enforcement must always be performe
 
 
 
+### 4.4 Internationalisation and localisation
+
+CivicPulse must use an internationalisation-ready frontend while
+initially serving the Negombo, Sri Lanka pilot.
+
+The initial public pilot must support:
+
+- Sinhala (`si`).
+- Tamil (`ta`).
+- English (`en`).
+
+The frontend must provide:
+
+- Structured translation resources instead of hardcoded user-facing text.
+- A persistent user language preference and manual language selection.
+- Unicode-compatible rendering and appropriate fonts for supported scripts.
+- Localised navigation, forms, validation messages, notifications and
+  public-facing problem information.
+- Locale-aware date, time and number formatting.
+- Store timestamps and numeric values in locale-independent canonical formats; apply locale-specific formatting only when displaying them.
+- Layouts that can accommodate future right-to-left languages.
+
+**Language selection priority**
+
+1. Previously saved user preference.
+2. Browser or device preferred language, when supported.
+3. Optional regional language suggestion using coarse regional information.
+4. English fallback.
+
+Users must always be able to change their language manually.
+
+Geographic location must not be treated as proof of language preference.
+Precise device geolocation must not be requested solely to select a language.
+
+Original resident-generated content must remain available in its
+submitted language. Future machine-assisted translations must be stored
+or presented separately, clearly identified and must never silently
+replace the original.
+
 ## 5. Backend architecture
 
 
@@ -312,6 +351,33 @@ These are logical Django application boundaries within one backend deployment, n
 
 
 
+### 5.3 Country and regional configuration
+
+The platform must separate shared application functionality from
+country-specific and region-specific configuration.
+
+Regional configuration may include:
+
+- Country and region identifiers.
+- Supported and default languages.
+- Time zones and locale conventions.
+- Date, time and measurement formatting.
+- Geographic boundaries and map-layer configuration.
+- Local civic problem categories and terminology.
+- Region-specific operational workflows.
+- Applicable privacy, retention and deployment requirements.
+
+Country and regional settings must be explicit and maintainable.
+The initial Negombo deployment must not hardcode Sri Lankan assumptions
+into shared application logic.
+
+Regional settings may use coarse information for suggestions, but
+users and authorised deployment administrators must retain appropriate
+control over their settings.
+
+Adding another country must not require changing the core reporting,
+moderation, ProblemSpot or inspection concepts.
+
 ## 6. Database architecture
 
 
@@ -348,6 +414,8 @@ PostGIS will support geographic storage, spatial queries and geographic relation
 
 - created_at
 
+- preferred_language (optional supported language code)
+
 
 
 **Report**
@@ -361,6 +429,9 @@ PostGIS will support geographic storage, spatial queries and geographic relation
 - category
 
 - description
+
+- original_language (the actual language used in the submitted report;
+  recorded at submission and never inferred from geographic location)
 
 - location
 
@@ -991,6 +1062,24 @@ Frontend:
 
 
 
+### 15.2.1 Internationalisation testing
+
+Testing must cover:
+
+- Correct rendering of Sinhala, Tamil and English.
+- Language selection and preference persistence.
+- Supported browser-language detection and English fallback.
+- Manual language switching.
+- Localised form validation and error messages.
+- Locale-aware date, time and number formatting.
+- Store timestamps and numeric values in locale-independent canonical formats; apply locale-specific formatting only when displaying them.
+- Preservation of original-language report content.
+- Layout behaviour with longer translated text.
+- Accessibility of language controls.
+- Future right-to-left layout support.
+
+Automated tests must not assume English is the only interface language.
+
 ### 15.3 Continuous integration
 
 
@@ -1053,6 +1142,12 @@ Spatial indexes, database query optimisation and pagination will support efficie
 
 
 
+International expansion must use configurable country and regional
+settings, language resources and deployment configuration rather than
+country-specific branches of core business logic. Additional countries
+and languages should be introduced incrementally after their local
+requirements, translations and operational needs have been validated.
+
 ## 17. Architecture assumptions and unresolved decisions
 
 
@@ -1080,6 +1175,10 @@ The following remain open for further investigation:
 9. Municipal data integration, if access is granted.
 
 10. Final API schemas and error-handling conventions.
+11. Supported language catalogue and translation review process.
+12. Country and regional configuration requirements.
+13. Translation storage, review and retention policy, if translation
+    assistance is introduced.
 
 
 

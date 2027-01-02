@@ -42,6 +42,10 @@ Instead of treating every complaint as an isolated event, multiple reports about
 
 The MVP will establish a reliable reporting, verification and tracking workflow before introducing advanced AI capabilities.
 
+CivicPulse follows an international-first architectural direction with local-first implementation. The initial implementation and public pilot will focus on Negombo, Sri Lanka, while establishing foundations that can support other countries and regions incrementally.
+
+The initial public pilot must support Sinhala (`si`), Tamil (`ta`) and English (`en`). English is a supported language and fallback, not the platform's only language.
+
 
 
 ## 2. Product objectives
@@ -59,6 +63,8 @@ The MVP will establish a reliable reporting, verification and tracking workflow 
 5. Maintain a history of inspections and recorded actions.
 
 6. Provide understandable information about the status of reported problems.
+
+7. Make essential reporting and public information accessible in Sinhala, Tamil and English during the initial public pilot.
 
 
 
@@ -337,6 +343,16 @@ Users should be able to filter public problem information by:
 ---
 
 
+### FR-11: Multilingual interface and language preference
+
+- The initial public pilot must provide Sinhala (`si`), Tamil (`ta`) and English (`en`) interfaces.
+- Users, including residents and public visitors, must be able to select and manually change their preferred interface language.
+- The system should use a saved language preference first, then a supported browser or device language, with English as the fallback.
+- A regional suggestion may be offered where appropriate, but geographic location must not be treated as proof of language preference.
+- Essential resident and public workflows must be available in all three supported languages. These include registration, authentication, report submission, validation and error messages, report-status information, public ProblemSpot information, and relevant help, consent and privacy information.
+- Translated interface text must be reviewed for clarity and meaning before public release.
+- Original resident-generated report content must remain available in the language in which it was submitted. Interface language selection must not silently translate or replace that content.
+
 
 ## 5. Non-functional requirements
 
@@ -430,15 +446,20 @@ Users should be able to filter public problem information by:
 
 
 
-### NFR-07: Accessibility and language
+### NFR-07: Accessibility, internationalisation and language
 
-
-
-- Interface elements should use readable text and accessible controls.
-
-- Sinhala, Tamil and English support should be considered essential before a broader public pilot.
-
-- The initial engineering prototype may use English while multilingual support is developed and tested.
+- Interface elements must use readable text, accessible controls and clear navigation.
+- The initial public pilot must support Sinhala (`si`), Tamil (`ta`) and English (`en`).
+- User-facing text must use structured translation resources rather than being hardcoded throughout the application.
+- Appropriate Unicode-compatible fonts and rendering must be provided for all three supported scripts.
+- Users must be able to manually select and change their interface language.
+- Language preference should persist across sessions for registered users.
+- Date, time and number presentation must follow the selected locale where appropriate, while stored timestamps and numeric values remain in canonical formats.
+- Layouts must accommodate differences in translated text length without clipping essential information or controls.
+- Original-language report content must be preserved and clearly distinguishable from any future translation.
+- Translation quality for essential workflows must be reviewed before public release.
+- The architecture should accommodate future right-to-left languages without requiring changes to core civic business logic.
+- An internal development prototype may be incomplete in its language coverage, but English-only functionality must not be treated as sufficient acceptance for the initial public pilot.
 
 
 
@@ -466,7 +487,7 @@ Users should be able to filter public problem information by:
 
 - created\_at
 
-
+- preferred_language (optional supported language code, such as `si`, `ta` or `en`)
 
 ### Report
 
@@ -479,6 +500,8 @@ Users should be able to filter public problem information by:
 - category
 
 - description
+
+- original_language (actual language of the submitted report)
 
 - latitude
 
@@ -575,6 +598,8 @@ The following are deliberately excluded from the initial implementation:
 - Large-scale disaster forecasting.
 
 - Automated assignment of maintenance work to Council staff.
+- Automated AI-based translation of resident-generated content.
+- International public deployments beyond the initial Negombo pilot.
 
 
 
@@ -586,7 +611,7 @@ These may be investigated in later development phases.
 
 
 
-The MVP will be considered functionally ready for controlled testing when:
+The MVP will be considered functionally ready for controlled testing when the core criteria below are met. Criteria 11 through 14 are additional mandatory requirements for readiness of the initial public pilot.
 
 
 
@@ -610,6 +635,11 @@ The MVP will be considered functionally ready for controlled testing when:
 
 10. API documentation and basic deployment instructions are available.
 
+11. Residents and public visitors can select Sinhala, Tamil or English. Registered residents retain their language preference across sessions.
+12. Essential public-pilot workflows are available and reviewed in all three supported languages.
+13. Original-language report content is preserved, and its language is recorded correctly.
+14. Date, time and number displays follow the selected locale without changing canonical stored values.
+
 
 
 ## 9. Assumptions and unresolved questions
@@ -629,6 +659,8 @@ The MVP will be considered functionally ready for controlled testing when:
 - Municipal participation has not been confirmed.
 
 - Actual field verification procedures need to be established.
+- A review and maintenance process for Sinhala, Tamil and English translations must be established.
+- Country-specific configuration requirements for future deployments need further investigation.
 
 
 
