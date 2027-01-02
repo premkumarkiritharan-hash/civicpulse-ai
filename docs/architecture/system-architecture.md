@@ -458,7 +458,32 @@ The backend must validate coordinate ranges and reject invalid geographic input.
 
 Exact spatial matching alone should not automatically determine whether two reports describe the same physical drain. ProblemSpot association requires a reviewable matching process.
 
+### 6.5 Report-to-ProblemSpot association
 
+Multiple reports may be associated with one ProblemSpot when
+they describe the same physical or recurring civic problem.
+
+The association process must follow these principles:
+
+- Each report preserves its original submitted location and evidence.
+- A report may remain unassociated while awaiting moderation.
+- Moderators review reports before associating them with a ProblemSpot.
+- Multiple reports may reference the same ProblemSpot.
+- Geographic proximity may help identify candidate ProblemSpots
+  but must not independently trigger automatic association.
+- Moderators may reject an incorrect association or reassign
+  a report to another ProblemSpot.
+- Association and reassignment decisions must be recorded
+  in the audit history.
+- Publicly displayed ProblemSpots must follow the applicable
+  verification and publication rules.
+
+A ProblemSpot represents a recurring or identifiable civic problem
+location. It does not automatically establish the existence,
+ownership or physical condition of a specific drainage asset.
+
+The original report records must remain independently preserved
+even when associated with a shared ProblemSpot.
 
 ## 7. Authentication and authorisation
 
