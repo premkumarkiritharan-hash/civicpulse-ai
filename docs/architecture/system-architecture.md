@@ -484,7 +484,47 @@ ownership or physical condition of a specific drainage asset.
 
 The original report records must remain independently preserved
 even when associated with a shared ProblemSpot.
+### 6.6 Independent status lifecycles
 
+CivicPulse must maintain separate status lifecycles for Reports, ProblemSpots and Inspections.
+
+**Report review status**
+
+- `pending`: Awaiting moderation.
+- `approved`: Accepted as a valid submission.
+- `rejected`: Not accepted following review.
+- `needs_information`: Additional information is required.
+
+Report approval does not automatically establish that a physical drainage problem has been verified or resolved.
+
+**ProblemSpot status**
+
+- `open`: Recorded problem awaiting investigation.
+- `under_investigation`: The problem is being investigated.
+- `action_in_progress`: Corrective action is underway.
+- `monitoring`: Follow-up observation is required.
+- `resolved`: Sufficient evidence indicates that the problem has been addressed.
+- `reopened`: The problem has returned or remains unresolved.
+
+ProblemSpot status changes must follow authorised business rules and preserve relevant status history.
+
+**Inspection status**
+
+- `scheduled`: Inspection is planned.
+- `in_progress`: Inspection has started.
+- `completed`: Inspection has been completed.
+- `cancelled`: Planned inspection was cancelled.
+
+Inspection findings, evidence and corrective actions must be stored separately from inspection status.
+
+**Lifecycle separation rules**
+
+- Report moderation must not automatically mark a ProblemSpot as resolved.
+- Report approval does not necessarily mean that a physical inspection has occurred.
+- Inspection completion does not automatically establish that corrective work was successful.
+- ProblemSpot resolution requires appropriate supporting evidence.
+- Reopening a ProblemSpot must preserve its previous history.
+- Important status transitions must be authorised and recorded in the audit history.
 ## 7. Authentication and authorisation
 
 
