@@ -1,30 +1,30 @@
-\# CivicPulse AI — MVP Requirements Specification
+# CivicPulse AI — MVP Requirements Specification
 
 
 
-\*\*Project:\*\* CivicPulse AI
+**Project:** CivicPulse AI
 
 
 
-\*\*Product:\*\* CivicPulse — Drain Watch for Negombo
+**Product:** CivicPulse — Drain Watch for Negombo
 
 
 
-\*\*Phase:\*\* 01 — Research \& Product Discovery
+**Phase:** 01 — Research & Product Discovery
 
 
 
-\*\*Document status:\*\* Initial requirements proposal  
+**Document status:** Initial requirements proposal
 
-\*\*Version:\*\* 0.1
-
-
-
-\---
+**Version:** 0.1
 
 
 
-\## 1. Product overview
+---
+
+
+
+## 1. Product overview
 
 
 
@@ -44,29 +44,29 @@ The MVP will establish a reliable reporting, verification and tracking workflow 
 
 
 
-\## 2. Product objectives
+## 2. Product objectives
 
 
 
-1\. Allow residents to report drainage-related problems with geographical locations.
+1. Allow residents to report drainage-related problems with geographical locations.
 
-2\. Display verified drainage problems on an interactive map.
+2. Display verified drainage problems on an interactive map.
 
-3\. Identify multiple reports associated with recurring problem locations.
+3. Identify multiple reports associated with recurring problem locations.
 
-4\. Allow authorised administrators to review and verify reports.
+4. Allow authorised administrators to review and verify reports.
 
-5\. Maintain a history of inspections and recorded actions.
+5. Maintain a history of inspections and recorded actions.
 
-6\. Provide understandable information about the status of reported problems.
-
-
-
-\## 3. Target users
+6. Provide understandable information about the status of reported problems.
 
 
 
-\### 3.1 Resident
+## 3. Target users
+
+
+
+### 3.1 Resident
 
 
 
@@ -74,7 +74,7 @@ A member of the public who wants to report a drainage problem.
 
 
 
-\### 3.2 Administrator
+### 3.2 Administrator
 
 
 
@@ -82,7 +82,7 @@ An authorised person responsible for reviewing submissions, managing problem loc
 
 
 
-\### 3.3 Public visitor
+### 3.3 Public visitor
 
 
 
@@ -90,27 +90,27 @@ A person who wants to view publicly available, verified drainage information wit
 
 
 
-\## 4. Functional requirements
+## 4. Functional requirements
 
 
 
-\### FR-01: User registration and authentication
+### FR-01: User registration and authentication
 
 
 
-\- Residents should be able to create an account.
+- Residents should be able to create an account.
 
-\- Registered residents should be able to log in and log out.
+- Registered residents should be able to log in and log out.
 
-\- Administrators must use authorised administrator accounts.
+- Administrators must use authorised administrator accounts.
 
-\- Access to administrative functions must be restricted by role.
+- Access to administrative functions must be restricted by role.
 
-\- Authentication credentials must be securely stored.
+- Authentication credentials must be securely stored.
 
 
 
-\### FR-02: Drainage problem reporting
+### FR-02: Drainage problem reporting
 
 
 
@@ -118,15 +118,15 @@ Residents should be able to submit reports containing:
 
 
 
-\- Problem category.
+- Problem category.
 
-\- Description.
+- Description.
 
-\- Geographic location.
+- Geographic location.
 
-\- Optional photograph.
+- Optional photograph.
 
-\- Submission date and time.
+- Submission date and time.
 
 
 
@@ -134,9 +134,9 @@ Initial categories:
 
 
 
-\- Blocked drain.
+- Blocked drain.
 
-\- Localized street waterlogging.
+- Localized street waterlogging.
 
 
 
@@ -144,23 +144,23 @@ Reports concerning waterlogging should additionally support an optional water-de
 
 
 
-\### FR-03: Geographic location selection
+### FR-03: Geographic location selection
 
 
 
-\- Residents should be able to select a location using an interactive map.
+- Residents should be able to select a location using an interactive map.
 
-\- Browser/device geolocation may be offered with user permission.
+- Browser/device geolocation may be offered with user permission.
 
-\- Manual map selection should be available as an alternative.
+- Manual map selection should be available as an alternative.
 
-\- The system should validate submitted coordinates.
+- The system should validate submitted coordinates.
 
-\- Location information should be stored using a consistent geographic reference system.
+- Location information should be stored using a consistent geographic reference system.
 
 
 
-\### FR-04: Report review and moderation
+### FR-04: Report review and moderation
 
 
 
@@ -168,17 +168,17 @@ Administrators should be able to:
 
 
 
-\- View submitted reports.
+- View submitted reports.
 
-\- Inspect descriptions, locations and photographs.
+- Inspect descriptions, locations and photographs.
 
-\- Mark reports as verified or rejected.
+- Mark reports as verified or rejected.
 
-\- Identify potential duplicate reports.
+- Identify potential duplicate reports.
 
-\- Associate reports with existing ProblemSpots.
+- Associate reports with existing ProblemSpots.
 
-\- Record a reason when rejecting a report.
+- Record a reason when rejecting a report.
 
 
 
@@ -186,7 +186,7 @@ Unverified reports must not be displayed as confirmed public problems.
 
 
 
-\### FR-05: ProblemSpot management
+### FR-05: ProblemSpot management
 
 
 
@@ -198,19 +198,19 @@ A ProblemSpot should contain:
 
 
 
-\- Unique identifier.
+- Unique identifier.
 
-\- Geographic coordinates.
+- Geographic coordinates.
 
-\- Problem category.
+- Problem category.
 
-\- Current status.
+- Current status.
 
-\- Associated reports.
+- Associated reports.
 
-\- Creation date.
+- Creation date.
 
-\- Most recent activity date.
+- Most recent activity date.
 
 
 
@@ -218,7 +218,7 @@ Multiple reports may be associated with one ProblemSpot.
 
 
 
-\### FR-06: Public interactive map
+### FR-06: Public interactive map
 
 
 
@@ -226,13 +226,13 @@ Public visitors should be able to:
 
 
 
-\- View verified ProblemSpots.
+- View verified ProblemSpots.
 
-\- Explore their geographical distribution.
+- Explore their geographical distribution.
 
-\- Select a location to view its public details.
+- Select a location to view its public details.
 
-\- Filter visible problems by category and status.
+- Filter visible problems by category and status.
 
 
 
@@ -240,7 +240,7 @@ The public map must not expose private resident information.
 
 
 
-\### FR-07: Inspection and action tracking
+### FR-07: Inspection and action tracking
 
 
 
@@ -248,15 +248,15 @@ Administrators should be able to record:
 
 
 
-\- Inspection date.
+- Inspection date.
 
-\- Inspection findings.
+- Inspection findings.
 
-\- Recorded maintenance or other action.
+- Recorded maintenance or other action.
 
-\- Current problem status.
+- Current problem status.
 
-\- Relevant administrative notes.
+- Relevant administrative notes.
 
 
 
@@ -264,11 +264,11 @@ ProblemSpot statuses:
 
 
 
-\- Open.
+- Open.
 
-\- Under inspection.
+- Under inspection.
 
-\- Resolved.
+- Resolved.
 
 
 
@@ -276,7 +276,7 @@ Previous status changes should remain available in the history.
 
 
 
-\### FR-08: Report and problem history
+### FR-08: Report and problem history
 
 
 
@@ -284,19 +284,19 @@ The system should maintain a chronological record of:
 
 
 
-\- Reports associated with a ProblemSpot.
+- Reports associated with a ProblemSpot.
 
-\- Verification decisions.
+- Verification decisions.
 
-\- Inspections.
+- Inspections.
 
-\- Recorded actions.
+- Recorded actions.
 
-\- Status changes.
+- Status changes.
 
 
 
-\### FR-09: Administrative dashboard
+### FR-09: Administrative dashboard
 
 
 
@@ -304,21 +304,21 @@ Administrators should be able to view:
 
 
 
-\- Pending reports.
+- Pending reports.
 
-\- Verified reports.
+- Verified reports.
 
-\- Rejected reports.
+- Rejected reports.
 
-\- Active ProblemSpots.
+- Active ProblemSpots.
 
-\- ProblemSpots under inspection.
+- ProblemSpots under inspection.
 
-\- Resolved ProblemSpots.
+- Resolved ProblemSpots.
 
 
 
-\### FR-10: Basic search and filtering
+### FR-10: Basic search and filtering
 
 
 
@@ -326,221 +326,221 @@ Users should be able to filter public problem information by:
 
 
 
-\- Problem category.
+- Problem category.
 
-\- Problem status.
+- Problem status.
 
-\- Geographical area, where supported.
+- Geographical area, where supported.
 
 
 
-\---
+---
 
 
 
-\## 5. Non-functional requirements
+## 5. Non-functional requirements
 
 
 
-\### NFR-01: Security
+### NFR-01: Security
 
 
 
-\- Passwords must be securely hashed.
+- Passwords must be securely hashed.
 
-\- Role-based authorisation must protect administrative operations.
+- Role-based authorisation must protect administrative operations.
 
-\- Sensitive endpoints must require appropriate authentication.
+- Sensitive endpoints must require appropriate authentication.
 
-\- Uploaded photographs must be validated.
+- Uploaded photographs must be validated.
 
-\- API input must be validated.
+- API input must be validated.
 
-\- Common web security vulnerabilities must be addressed.
+- Common web security vulnerabilities must be addressed.
 
 
 
-\### NFR-02: Privacy
+### NFR-02: Privacy
 
 
 
-\- Resident personal information must not be publicly exposed.
+- Resident personal information must not be publicly exposed.
 
-\- Photograph and location collection must be explained to users.
+- Photograph and location collection must be explained to users.
 
-\- Public information should be limited to what is necessary.
+- Public information should be limited to what is necessary.
 
-\- Identifiable information in photographs should be reviewed before publication.
+- Identifiable information in photographs should be reviewed before publication.
 
-\- Data retention and deletion procedures must be defined.
+- Data retention and deletion procedures must be defined.
 
 
 
-\### NFR-03: Reliability
+### NFR-03: Reliability
 
 
 
-\- Invalid reports must not be accepted as valid submissions.
+- Invalid reports must not be accepted as valid submissions.
 
-\- Failed operations should provide understandable error messages.
+- Failed operations should provide understandable error messages.
 
-\- Database relationships must preserve data integrity.
+- Database relationships must preserve data integrity.
 
-\- Important administrative actions should be auditable.
+- Important administrative actions should be auditable.
 
 
 
-\### NFR-04: Usability
+### NFR-04: Usability
 
 
 
-\- The application should support mobile and desktop screens.
+- The application should support mobile and desktop screens.
 
-\- Reporting should use a straightforward workflow.
+- Reporting should use a straightforward workflow.
 
-\- Map controls should be understandable.
+- Map controls should be understandable.
 
-\- Forms should provide clear validation messages.
+- Forms should provide clear validation messages.
 
 
 
-\### NFR-05: Performance
+### NFR-05: Performance
 
 
 
-\- Map and report queries should use appropriate database indexing.
+- Map and report queries should use appropriate database indexing.
 
-\- The application should avoid unnecessarily loading large datasets.
+- The application should avoid unnecessarily loading large datasets.
 
-\- Performance should be measured under documented test conditions.
+- Performance should be measured under documented test conditions.
 
 
 
-\### NFR-06: Maintainability
+### NFR-06: Maintainability
 
 
 
-\- Backend functionality should be organised into maintainable modules.
+- Backend functionality should be organised into maintainable modules.
 
-\- APIs should be documented.
+- APIs should be documented.
 
-\- Automated tests should cover critical workflows.
+- Automated tests should cover critical workflows.
 
-\- Configuration and secrets must not be hardcoded.
+- Configuration and secrets must not be hardcoded.
 
 
 
-\### NFR-07: Accessibility and language
+### NFR-07: Accessibility and language
 
 
 
-\- Interface elements should use readable text and accessible controls.
+- Interface elements should use readable text and accessible controls.
 
-\- Sinhala, Tamil and English support should be considered essential before a broader public pilot.
+- Sinhala, Tamil and English support should be considered essential before a broader public pilot.
 
-\- The initial engineering prototype may use English while multilingual support is developed and tested.
+- The initial engineering prototype may use English while multilingual support is developed and tested.
 
 
 
-\---
+---
 
 
 
-\## 6. Initial data entities
+## 6. Initial data entities
 
 
 
-\### User
+### User
 
-\- id
+- id
 
-\- name
+- name
 
-\- email
+- email
 
-\- password\_hash
+- password\_hash
 
-\- role
+- role
 
-\- account\_status
+- account\_status
 
-\- created\_at
+- created\_at
 
 
 
-\### Report
+### Report
 
-\- id
+- id
 
-\- reporter\_id
+- reporter\_id
 
-\- problem\_spot\_id (nullable before assignment)
+- problem\_spot\_id (nullable before assignment)
 
-\- category
+- category
 
-\- description
+- description
 
-\- latitude
+- latitude
 
-\- longitude
+- longitude
 
-\- water\_depth (optional)
+- water\_depth (optional)
 
-\- photo
+- photo
 
-\- review\_status
+- review\_status
 
-\- submitted\_at
+- submitted\_at
 
 
 
-\### ProblemSpot
+### ProblemSpot
 
-\- id
+- id
 
-\- category
+- category
 
-\- latitude
+- latitude
 
-\- longitude
+- longitude
 
-\- status
+- status
 
-\- created\_at
+- created\_at
 
-\- updated\_at
+- updated\_at
 
 
 
-\### Inspection
+### Inspection
 
-\- id
+- id
 
-\- problem\_spot\_id
+- problem\_spot\_id
 
-\- administrator\_id
+- administrator\_id
 
-\- findings
+- findings
 
-\- action\_taken
+- action\_taken
 
-\- inspected\_at
+- inspected\_at
 
 
 
-\### AuditLog
+### AuditLog
 
-\- id
+- id
 
-\- actor\_id
+- actor\_id
 
-\- action
+- action
 
-\- target\_type
+- target\_type
 
-\- target\_id
+- target\_id
 
-\- timestamp
+- timestamp
 
 
 
@@ -548,11 +548,11 @@ These entities are an initial conceptual model. Database constraints, relationsh
 
 
 
-\---
+---
 
 
 
-\## 7. Out-of-scope features for the first MVP
+## 7. Out-of-scope features for the first MVP
 
 
 
@@ -560,21 +560,21 @@ The following are deliberately excluded from the initial implementation:
 
 
 
-\- Automated flood prediction.
+- Automated flood prediction.
 
-\- AI-based image classification.
+- AI-based image classification.
 
-\- Automatic drain blockage detection.
+- Automatic drain blockage detection.
 
-\- Integration with municipal internal systems without permission.
+- Integration with municipal internal systems without permission.
 
-\- Real-time sensor networks.
+- Real-time sensor networks.
 
-\- Automated emergency alerts.
+- Automated emergency alerts.
 
-\- Large-scale disaster forecasting.
+- Large-scale disaster forecasting.
 
-\- Automated assignment of maintenance work to Council staff.
+- Automated assignment of maintenance work to Council staff.
 
 
 
@@ -582,7 +582,7 @@ These may be investigated in later development phases.
 
 
 
-\## 8. Initial acceptance criteria
+## 8. Initial acceptance criteria
 
 
 
@@ -590,49 +590,49 @@ The MVP will be considered functionally ready for controlled testing when:
 
 
 
-1\. A resident can register and authenticate successfully.
+1. A resident can register and authenticate successfully.
 
-2\. An authenticated resident can submit a drainage report with a valid location.
+2. An authenticated resident can submit a drainage report with a valid location.
 
-3\. An administrator can review and verify or reject a report.
+3. An administrator can review and verify or reject a report.
 
-4\. Verified reports can be associated with a ProblemSpot.
+4. Verified reports can be associated with a ProblemSpot.
 
-5\. Multiple reports can contribute to one ProblemSpot history.
+5. Multiple reports can contribute to one ProblemSpot history.
 
-6\. Public visitors can view verified ProblemSpots on a map.
+6. Public visitors can view verified ProblemSpots on a map.
 
-7\. Administrators can record inspections and status changes.
+7. Administrators can record inspections and status changes.
 
-8\. Public visitors cannot access private resident information.
+8. Public visitors cannot access private resident information.
 
-9\. Critical authentication, reporting, moderation and history workflows pass automated tests.
+9. Critical authentication, reporting, moderation and history workflows pass automated tests.
 
-10\. API documentation and basic deployment instructions are available.
-
-
-
-\## 9. Assumptions and unresolved questions
+10. API documentation and basic deployment instructions are available.
 
 
 
-\- Municipal drainage asset data availability is unknown.
-
-\- Official GN boundary retrieval remains unverified.
-
-\- Resident willingness to submit reports requires interviews.
-
-\- Appropriate location precision and public map privacy controls require further design.
-
-\- The final authentication and account verification workflow requires evaluation.
-
-\- Municipal participation has not been confirmed.
-
-\- Actual field verification procedures need to be established.
+## 9. Assumptions and unresolved questions
 
 
 
-\## 10. MVP technology direction
+- Municipal drainage asset data availability is unknown.
+
+- Official GN boundary retrieval remains unverified.
+
+- Resident willingness to submit reports requires interviews.
+
+- Appropriate location precision and public map privacy controls require further design.
+
+- The final authentication and account verification workflow requires evaluation.
+
+- Municipal participation has not been confirmed.
+
+- Actual field verification procedures need to be established.
+
+
+
+## 10. MVP technology direction
 
 
 
@@ -640,47 +640,47 @@ Proposed stack:
 
 
 
-\*\*Frontend\*\*
+**Frontend**
 
-\- Next.js
+- Next.js
 
-\- TypeScript
+- TypeScript
 
-\- Tailwind CSS
+- Tailwind CSS
 
-\- MapLibre GL JS
-
-
-
-\*\*Backend\*\*
-
-\- Django
-
-\- Django REST Framework
-
-\- JWT authentication
+- MapLibre GL JS
 
 
 
-\*\*Database\*\*
+**Backend**
 
-\- PostgreSQL
+- Django
 
-\- PostGIS
+- Django REST Framework
+
+- JWT authentication
 
 
 
-\*\*Development and quality\*\*
+**Database**
 
-\- Git and GitHub
+- PostgreSQL
 
-\- Docker
+- PostGIS
 
-\- GitHub Actions
 
-\- Automated backend and frontend tests
 
-\- OpenAPI documentation
+**Development and quality**
+
+- Git and GitHub
+
+- Docker
+
+- GitHub Actions
+
+- Automated backend and frontend tests
+
+- OpenAPI documentation
 
 
 
@@ -688,7 +688,7 @@ The final architecture will be documented separately.
 
 
 
-\## 11. Success measurement
+## 11. Success measurement
 
 
 
@@ -696,19 +696,19 @@ The controlled pilot should measure:
 
 
 
-\- Number of valid reports submitted.
+- Number of valid reports submitted.
 
-\- Percentage of reports successfully reviewed.
+- Percentage of reports successfully reviewed.
 
-\- Number of verified ProblemSpots.
+- Number of verified ProblemSpots.
 
-\- Number of reports associated with recurring ProblemSpots.
+- Number of reports associated with recurring ProblemSpots.
 
-\- Time between submission and administrative review.
+- Time between submission and administrative review.
 
-\- Data completeness and location accuracy.
+- Data completeness and location accuracy.
 
-\- User feedback on reporting usability.
+- User feedback on reporting usability.
 
 
 
@@ -716,23 +716,23 @@ No success figures should be claimed before actual testing.
 
 
 
-\## 12. Next steps
+## 12. Next steps
 
 
 
-1\. Validate requirements through resident and stakeholder interviews.
+1. Validate requirements through resident and stakeholder interviews.
 
-2\. Review the proposed scope and identify unnecessary complexity.
+2. Review the proposed scope and identify unnecessary complexity.
 
-3\. Define detailed acceptance tests.
+3. Define detailed acceptance tests.
 
-4\. Design the system architecture.
+4. Design the system architecture.
 
-5\. Refine the database schema.
+5. Refine the database schema.
 
-6\. Begin implementation only after the MVP scope is approved.
+6. Begin implementation only after the MVP scope is approved.
 
 
 
-\*\*Core product principle:\*\* CivicPulse should make local drainage problems easier to document, verify and understand. It must distinguish community observations from confirmed conditions and must not claim predictive capabilities without evidence.
+**Core product principle:** CivicPulse should make local drainage problems easier to document, verify and understand. It must distinguish community observations from confirmed conditions and must not claim predictive capabilities without evidence.
 
